@@ -37,9 +37,10 @@ export interface AnalysisSessionRecord extends AnalysisSessionSummary {
 }
 
 const DB_NAME = "gamesent-local-db";
-const DB_VERSION = 2;
+const DB_VERSION = 3;
 const STORE_SESSIONS = "analysis_sessions";
 const STORE_SESSION_ROWS = "session_rows";
+const STORE_CHAT = "chat_conversations";
 const MAX_STORED_ROWS_PER_SESSION = 5000;
 
 function openDb(): Promise<IDBDatabase> {
@@ -57,6 +58,9 @@ function openDb(): Promise<IDBDatabase> {
       }
       if (!db.objectStoreNames.contains(STORE_SESSION_ROWS)) {
         db.createObjectStore(STORE_SESSION_ROWS, { keyPath: "id" });
+      }
+      if (!db.objectStoreNames.contains(STORE_CHAT)) {
+        db.createObjectStore(STORE_CHAT, { keyPath: "id" });
       }
     };
     request.onsuccess = () => resolve(request.result);

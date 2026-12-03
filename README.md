@@ -18,6 +18,8 @@ Aplikasi ini dikembangkan sebagai implementasi penelitian klasifikasi sentimen b
    Menampilkan perbandingan distribusi sentimen antara Mobile Legends (Google Play Store) dan Dota 2 (Steam) beserta konteks metodologisnya.
 6. **Reports & Export (`/reports`)**  
    Mendukung pengunduhan hasil analisis dan ringkasan penelitian ke dalam format **CSV**, **Excel (XLSX)**, dan **PDF**.
+7. **GameSent Assistant**  
+   Chatbot penelitian berbasis Google Gemini yang tersedia sebagai panel mengambang di seluruh halaman. Assistant memahami konteks halaman aktif, ringkasan dataset, konfigurasi model, dan hasil analisis aktual tanpa mengirim seluruh dataset ke server. Riwayat percakapan disimpan secara lokal menggunakan IndexedDB.
 
 ## Ringkasan Dataset & Model
 
@@ -29,10 +31,27 @@ Aplikasi ini dikembangkan sebagai implementasi penelitian klasifikasi sentimen b
 
 ```bash
 npm install
+copy .env.example .env.local
 npm run dev
 ```
 
 Buka `http://localhost:3000` di browser Anda.
+
+### Konfigurasi Gemini API
+
+Salin `.env.example` menjadi `.env.local`, kemudian isi API key Google Gemini:
+
+```dotenv
+GEMINI_API_KEY=masukkan_api_key_gemini
+GEMINI_MODEL=gemini-2.0-flash
+```
+
+- `GEMINI_API_KEY` hanya dibaca oleh server Next.js pada endpoint `/api/chat`.
+- Jangan menambahkan prefix `NEXT_PUBLIC_` pada variabel API key.
+- `.env.local` tidak disertakan dalam Git.
+- Model dapat disesuaikan melalui `GEMINI_MODEL` sesuai model yang tersedia pada akun Gemini Anda.
+- Endpoint chat dilindungi batas 5 pesan per menit, 30 pesan per jam, 2 request aktif, dan jeda minimum 1 detik.
+- Rate limiter saat ini memakai memory server. Pada deployment Vercel serverless, batas dapat berbeda antar-instance; proteksi lintas instance memerlukan Redis atau penyimpanan eksternal.
 
 ## Pengujian & Build
 

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "motion/react";
@@ -19,6 +20,14 @@ import {
   X,
 } from "lucide-react";
 import { useGameSent } from "@/components/providers/GameSentProvider";
+
+const GameSentAssistant = dynamic(
+  () =>
+    import("@/components/chat/GameSentAssistant").then(
+      (module) => module.GameSentAssistant
+    ),
+  { ssr: false }
+);
 
 function BrandLogoBars() {
   return (
@@ -432,6 +441,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Floating Comic Neo-Brutalist Bottom Navigation (Mobile < 768px) */}
       <MobileBottomNavigation />
+      <GameSentAssistant />
     </div>
     </MotionConfig>
   );
