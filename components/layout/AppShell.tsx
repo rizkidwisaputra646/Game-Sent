@@ -8,12 +8,14 @@ import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "motion/
 import { ComicPageTransition } from "@/components/motion/AnimeComicMotion";
 import { MobileBottomNavigation } from "@/components/layout/MobileBottomNavigation";
 import { NAV_ITEMS } from "@/components/layout/navigation";
+import { AboutModal } from "@/components/ui/AboutModal";
 import {
   Activity,
   BarChart3,
   Bell,
   ChevronDown,
   FileText,
+  Info,
   Menu,
   RefreshCw,
   ShieldCheck,
@@ -86,11 +88,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [statusMenuOpen, setStatusMenuOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
     setStatusMenuOpen(false);
     setNotifOpen(false);
+    setAboutOpen(false);
   }, [pathname]);
 
   const sidebarContent = (isMobile: boolean) => (
@@ -253,6 +257,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
 
             <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setAboutOpen(true)}
+                aria-label="Tentang GameSent"
+                title="Tentang GameSent"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border-2 border-[#202020] bg-[#DDD6FE] text-[#171717] shadow-[2px_2px_0px_#202020] hover:bg-[#C4B5FD] active:translate-y-0.5 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8060D8]"
+              >
+                <Info className="h-4 w-4" />
+              </button>
               <Link
                 href="/reports"
                 aria-label="Reports & Export"
@@ -375,6 +388,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               )}
             </div>
 
+            <button
+              type="button"
+              onClick={() => setAboutOpen(true)}
+              aria-label="Tentang GameSent"
+              title="Tentang GameSent"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border-2 border-[#202020] bg-[#DDD6FE] text-[#171717] shadow-[2px_2px_0px_#202020] hover:bg-[#C4B5FD] active:translate-y-0.5 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8060D8]"
+            >
+              <Info className="h-4 w-4" />
+            </button>
+
             {/* Bell / Recent Activity Quick Popover */}
             <div className="relative">
               <button
@@ -441,6 +464,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Floating Comic Neo-Brutalist Bottom Navigation (Mobile < 768px) */}
       <MobileBottomNavigation />
+      <AboutModal isOpen={aboutOpen} onClose={() => setAboutOpen(false)} />
       <GameSentAssistant />
     </div>
     </MotionConfig>
